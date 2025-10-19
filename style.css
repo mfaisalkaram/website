@@ -1,0 +1,511 @@
+/* Reset and basic setup */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+         background-color: #0c0c0c;
+  color: #fff;
+}
+
+/* Header section */
+.header {
+  position: fixed;
+  width: 100%;
+  top: 0;
+  left: 0;
+  background: rgba(0, 0, 0, 0.85);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 10%;
+  z-index: 100;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.logo {
+  font-size: 1.8rem;
+  color: #00ffee;
+  text-decoration: none;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.logo:hover {
+  color: #00bcd4;
+}
+
+.navbar a {
+  font-size: 1rem;
+  color: #fff;
+  text-decoration: none;
+  margin-left: 25px;
+  transition: 0.3s;
+}
+
+.navbar a:hover,
+.navbar a.active {
+  color: #00ffee;
+}
+/* Menu icon for mobile */
+#menu-icon {
+  font-size: 2rem;
+  color: #fff;
+  display: none;
+  cursor: pointer;
+}
+
+/* Home Section */
+.home {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  padding: 100px 10% 60px;
+  min-height: 100vh;
+  gap:50px;
+}
+
+.home-content {
+  max-width: 600px;
+}
+
+.home-content h3 {
+  font-size: 1.5rem;
+  color: #aaa;
+}
+
+.home-content h2 {
+  font-size: 2.5rem;
+  margin: 10px 0;
+  color: #00ffee;
+}
+
+.home-content h1 {
+  min-width: 400px; 
+  white-space: nowrap;
+}
+
+
+.multiply-text {
+  display: inline-block;
+  min-width: 260px;
+  text-align: center;
+}
+.multiply-text {
+  display: inline-block;
+  color: #00ffee;
+  transition: all 0.2s ease;
+}
+
+.social-media {
+  margin-top: 20px;
+}
+
+.social-media a {
+  display: inline-block;
+  color: #00ffee;
+  font-size: 1.8rem;
+  margin-right: 15px;
+  transition: transform 0.3s, color 0.3s;
+}
+
+.social-media a:hover {
+  color: #fff;
+  transform: scale(1.2);
+}
+
+/* Button */
+#btn, .btn {
+  display: inline-block;
+  margin-top: 20px;
+  background: #00ffee;
+  color: #0c0c0c;
+  padding: 10px 25px;
+  border-radius: 5px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+#btn:hover, .btn:hover {
+  background: #00bcd4;
+  transform: translateY(-3px);
+}
+
+/* Home image */
+.home-image img {
+  width: 300px;
+  border-radius: 50%;
+  border: 4px solid #00ffee;
+  box-shadow: 0 0 20px #00ffee;
+  transition: 0.3s;
+}
+
+.home-image img:hover {
+  transform: scale(1.05);
+}
+
+/* About Section */
+.about {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  padding: 100px 10%;
+  background: #111;
+}
+
+.about-content {
+  max-width: 600px;
+}
+
+.heading {
+  font-size: 2.5rem;
+  margin-bottom: 15px;
+}
+
+.heading span {
+  color: #00ffee;
+}
+
+.about-content h3 {
+  font-size: 1.5rem;
+  margin-bottom: 10px;
+}
+
+.about-content p {
+  font-size: 1rem;
+  color: #ccc;
+  line-height: 1.6;
+  margin-bottom: 20px;
+}
+
+.about-image img {
+  width: 300px;
+  border-radius: 50%;
+  border: 4px solid #00ffee;
+  box-shadow: 0 0 25px #00ffee;
+  transition: 0.3s;
+}
+
+.about-image img:hover {
+  transform: scale(1.05);
+}
+
+/* Responsive design */
+@media (max-width: 991px) {
+  .header {
+    padding: 15px 5%;
+  }
+  .home, .about {
+    flex-direction: column-reverse;
+    text-align: center;
+  }
+  .home-image img, .about-image img {
+    margin-top: 30px;
+  }
+  #menu-icon {
+    display: block;
+  }
+  .navbar {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    background: #111;
+    display: none;
+    flex-direction: column;
+    text-align: center;
+  }
+  .navbar.active {
+    display: flex;
+  }
+  .navbar a {
+    margin: 15px 0;
+  }
+}/* ==== SERVICES SECTION ==== */
+.services {
+  padding: 100px 10%;
+  text-align: center;
+}
+
+.services h2 {
+  font-size: 2.2rem;
+  margin-bottom: 40px;
+}
+
+.services-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 30px;
+}
+
+.services.box {
+  background: #1a1a1a;
+  padding: 30px;
+  border-radius: 10px;
+  border: 2px solid transparent;
+  transition: 0.3s;
+}
+
+.services.box:hover {
+  border-color: var(--main-color);
+  transform: translateY(-10px);
+}
+
+.services.box i {
+  font-size: 2rem;
+  color: var(--main-color);
+  margin-bottom: 10px;
+}
+
+.services.box h3 {
+  font-size: 1.5rem;
+  margin-bottom: 10px;
+}
+
+.services.box p {
+  color: var(--second-color);
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+/* ==== RESPONSIVE DESIGN ==== */
+@media (max-width: 768px) {
+  #menu-icon {
+    display: block;
+  }
+
+  .navbar {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background: rgba(0, 0, 0, 0.9);
+    width: 100%;
+    flex-direction: column;
+    display: none;
+    text-align: center;
+  }
+
+  .navbar a {
+    display: block;
+    padding: 15px 0;
+    margin: 0;
+  }
+
+  .navbar.active {
+    display: flex;
+  }
+
+  .home {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .about {
+    flex-direction: column-reverse;
+    text-align: center;
+  }
+
+  .about-image img {
+    width: 250px;
+  }
+}
+/*....Contact....*/
+.contact {
+  padding: 100px 50px;
+  background: #1f2833;
+  text-align: center;
+}
+
+.contact .heading {
+  font-size: 36px;
+  margin-bottom: 30px;
+}
+
+.contact form {
+  max-width: 600px;
+  margin: auto;
+}
+
+.input-box {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+
+.input-box input,
+textarea {
+  width: 48%;
+  padding: 10px;
+  margin: 10px 0;
+  background: #0b0c10;
+  border: 1px solid #66fcf1;
+  color: #fff;
+  border-radius: 15px;
+}
+
+textarea {
+  width: 100%;
+  resize: none;
+  height: 150px;
+}
+
+.btn {
+  display: inline-block;
+  background: #66fcf1;
+  color: #0b0c10;
+  padding: 10px 25px;
+  border: #0b0c10;
+  border-radius: 25px;
+  text-decoration: none;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+.btn:hover {
+  background: #45a29e;
+  color: #fff;
+}
+
+/* ========== Responsive Design ========== */
+@media (max-width: 768px) {
+  .header {
+    padding: 15px 30px;
+  }
+
+  #menu-icon {
+    display: block;
+  }
+
+  .navbar {
+    display: none;
+    position: absolute;
+    top: 70px;
+    right: 0;
+    background: #1f2833;
+    flex-direction: column;
+    width: 200px;
+    text-align: right;
+    padding: 10px;
+  }
+
+  .navbar.active {
+    display: flex;
+  }
+
+  .navbar a {
+    margin: 10px 0;
+  }
+
+  .home {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .about {
+    flex-direction: column-reverse;
+  }
+
+  .input-box input {
+    width: 100%;
+  }
+}
+.location {
+    padding: 70px 10%;
+    background: var(--second-bg-color);
+    color: var(--text-color);
+    text-align: center;
+}
+
+.location .heading {
+    font-size: 2.5rem;
+    margin-bottom: 2rem;
+}
+
+.location-content {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+}
+
+.location-text {
+    flex: 1 1 45%;
+    text-align: left;
+}
+
+.location-text h3 {
+    font-size: 1.8rem;
+    color: var(--main-color);
+    margin-bottom: 1rem;
+}
+
+.location-text p {
+    font-size: 1rem;
+    line-height: 1.6;
+}
+
+.location-map {
+    flex: 1 1 50%;
+    box-shadow: 0 0 10px rgba(0,0,0,0.2);
+    border-radius: 10px;
+    overflow: hidden;
+}
+/* Footer Section */
+.footer {
+    background-color: #0b0b0b;
+    color: #fff;
+    text-align: center;
+    padding: 30px 20px;
+    margin-top: 40px;
+}
+
+.footer-container {
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.footer-text h3 {
+    font-size: 1.5rem;
+    color: #00ffee;
+    margin-bottom: 10px;
+}
+
+.footer-text p {
+    font-size: 1rem;
+    color: #ccc;
+    margin-bottom: 20px;
+}
+
+.footer-social a {
+    display: inline-block;
+    color: #00ffee;
+    margin: 0 8px;
+    font-size: 1.6rem;
+    transition: 0.3s ease;
+}
+
+.footer-social a:hover {
+    color: #fff;
+    transform: translateY(-3px);
+}
+
+.footer-bottom {
+    margin-top: 20px;
+    font-size: 0.9rem;
+    color: #888;
+}
+
+.footer-bottom span {
+    color: #00ffee;
+}
